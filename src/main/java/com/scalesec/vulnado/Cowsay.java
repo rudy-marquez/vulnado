@@ -5,10 +5,9 @@ import java.io.InputStreamReader;
 
 public class Cowsay {
   public static String run(String input) {
-    ProcessBuilder processBuilder = new ProcessBuilder();
-    String cmd = "/usr/games/cowsay '" + input + "'";
-    System.out.println(cmd);
-    processBuilder.command("bash", "-c", cmd);
+    // Fixed executable; user input is passed as a single argv element (no shell involved),
+    // and "--" stops option parsing so input beginning with "-" is treated as the message.
+    ProcessBuilder processBuilder = new ProcessBuilder("/usr/games/cowsay", "--", input);
 
     StringBuilder output = new StringBuilder();
 
